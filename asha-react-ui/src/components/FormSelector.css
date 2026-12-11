@@ -1,0 +1,339 @@
+.form-selector {
+  margin-bottom: 2rem;
+}
+
+.selector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  gap: 2rem;
+}
+
+.language-selector-inline {
+  min-width: 200px;
+}
+
+.language-select {
+  margin-top: 0.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.form-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.95) 100%);
+  border: 2px solid #e0e0e0;
+  border-radius: 16px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.form-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--form-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.form-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  border-color: var(--form-color);
+}
+
+.form-card:hover::before {
+  transform: scaleX(1);
+}
+
+.form-card.selected {
+  border-color: var(--form-color);
+  background: linear-gradient(135deg, white 0%, var(--form-color-light) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.form-card.selected::before {
+  transform: scaleX(1);
+}
+
+.form-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.form-icon {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--form-color) 0%, var(--form-color)dd 100%);
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.form-card:hover .form-icon {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.form-selection-indicator {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.form-card.selected .form-selection-indicator {
+  border-color: var(--form-color);
+  background: var(--form-color);
+}
+
+.selection-dot {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: dotPop 0.3s ease-out;
+}
+
+@keyframes dotPop {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.form-card-content {
+  text-align: left;
+}
+
+.form-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  color: #333;
+  line-height: 1.3;
+}
+
+.form-card.selected .form-title {
+  color: var(--form-color);
+}
+
+.form-description {
+  font-size: 0.9rem;
+  color: #374151;
+  margin: 0;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.selected-form-info {
+  text-align: center;
+}
+
+.info-card {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 25px;
+  display: inline-block;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.info-card h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.selected-form-name {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .selector-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  
+  .language-selector-inline {
+    min-width: auto;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .form-card {
+    padding: 1.25rem;
+  }
+  
+  .form-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 1.3rem;
+  }
+  
+  .form-title {
+    font-size: 1rem;
+  }
+  
+  .form-description {
+    font-size: 0.85rem;
+  }
+  
+  .info-card {
+    padding: 0.8rem 1.5rem;
+    border-radius: 20px;
+  }
+  
+  .info-card h4 {
+    font-size: 0.9rem;
+  }
+  
+  .selected-form-name {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-card {
+    padding: 1rem;
+  }
+  
+  .form-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  
+  .form-title {
+    font-size: 0.95rem;
+  }
+  
+  .form-description {
+    font-size: 0.8rem;
+  }
+  
+  .info-card {
+    padding: 0.7rem 1.2rem;
+    border-radius: 15px;
+  }
+  
+  .info-card h4 {
+    font-size: 0.85rem;
+  }
+  
+  .selected-form-name {
+    font-size: 0.95rem;
+  }
+}
+
+/* Enhanced hover effects for desktop */
+@media (hover: hover) {
+  .form-card:hover {
+    cursor: pointer;
+  }
+  
+  .form-card:hover .form-description {
+    color: #555;
+  }
+}
+
+/* Accessibility improvements */
+.form-card:focus {
+  outline: 3px solid var(--form-color);
+  outline-offset: 2px;
+}
+
+.form-card[aria-pressed="true"] {
+  border-color: var(--form-color);
+  background: linear-gradient(135deg, white 0%, var(--form-color-light) 100%);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .form-card {
+    border-width: 3px;
+  }
+  
+  .form-card.selected {
+    border-width: 4px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .form-card,
+  .form-icon,
+  .selection-dot {
+    transition: none;
+    animation: none;
+  }
+  
+  .form-card:hover {
+    transform: none;
+  }
+  
+  .form-card:hover .form-icon {
+    transform: none;
+  }
+}
+
+/* Text Visibility Fixes for Better Contrast */
+.form-card.selected .form-title {
+  color: #1f2937 !important;
+  font-weight: 700 !important;
+}
+
+.form-card.selected .form-description {
+  color: #374151 !important;
+}

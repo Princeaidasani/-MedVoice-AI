@@ -1,0 +1,5 @@
+{
+  "url": "YOUR_SUPABASE_PROJECT_URL",
+  "anon_key": "YOUR_SUPABASE_ANON_KEY",
+  "service_role_key": "YOUR_SUPABASE_SERVICE_ROLE_KEY"
+}

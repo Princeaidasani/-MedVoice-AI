@@ -1,0 +1,481 @@
+.voice-recorder {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.recorder-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.recorder-subtitle {
+  color: #1f2937;
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+/* Modern Recording Interface */
+.recording-section-modern {
+  text-align: center;
+  padding: 3rem 2rem !important;
+  background: linear-gradient(135deg, rgba(46, 134, 171, 0.1) 0%, rgba(40, 120, 150, 0.05) 100%) !important;
+  border-radius: 20px;
+  border: 2px solid #2E86AB !important;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: visible !important;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 40px rgba(46, 134, 171, 0.15);
+  min-height: 300px !important;
+}
+
+.recording-section-modern::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.03) 0%, transparent 50%);
+  animation: rotate 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.recording-active-modern {
+  border-color: #ef4444 !important;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(220, 38, 38, 0.05) 100%) !important;
+  animation: pulse-border 2s infinite;
+  box-shadow: 0 10px 40px rgba(239, 68, 68, 0.2) !important;
+}
+
+@keyframes pulse-border {
+  0%, 100% { border-color: #ef4444; }
+  50% { border-color: rgba(239, 68, 68, 0.5); }
+}
+
+.record-button-modern {
+  width: 100px !important;
+  height: 100px !important;
+  border-radius: 50%;
+  border: 6px solid #dc2626 !important;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  color: white !important;
+  font-size: 2.5rem !important;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 2rem auto !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.6), 0 4px 16px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(255, 255, 255, 0.2) !important;
+  position: relative;
+  z-index: 10 !important;
+  opacity: 1 !important;
+}
+
+.record-button-modern:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 40px rgba(239, 68, 68, 0.5), 0 6px 20px rgba(0, 0, 0, 0.15);
+  border-color: #b91c1c;
+}
+
+.record-button-modern.recording {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  border-color: #991b1b;
+  animation: pulse-glow 1.5s infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 8px 32px rgba(239, 68, 68, 0.4);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 12px 40px rgba(239, 68, 68, 0.6);
+    transform: scale(1.05);
+  }
+}
+
+.record-button-modern:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+  background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+  border-color: #64748b;
+  box-shadow: 0 4px 16px rgba(100, 116, 139, 0.3);
+}
+
+.recording-text {
+  margin: 1rem 0;
+  z-index: 2;
+  position: relative;
+}
+
+.recording-text h3 {
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.recording-text p {
+  color: #4b5563;
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 500;
+}
+
+.recording-controls {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 5 !important;
+  padding: 2rem !important;
+  background: rgba(46, 134, 171, 0.05) !important;
+  border-radius: 20px;
+  margin: 1rem 0;
+  min-height: 200px !important;
+}
+
+/* Modern Button System */
+.btn-modern {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  min-height: 44px;
+  letter-spacing: 0.025em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.btn-modern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-modern:hover::before {
+  left: 100%;
+}
+
+.btn-modern-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white !important;
+  border: 1px solid #6366f1;
+}
+
+/* Override for better visibility - ensure dark text on buttons with light backgrounds */
+.process-btn {
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0) !important;
+  color: #1f2937 !important;
+  border: 2px solid #3b82f6 !important;
+  font-weight: 700 !important;
+}
+
+.btn-modern-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+  filter: brightness(1.1);
+}
+
+.btn-modern-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.2);
+}
+
+.btn-modern-secondary {
+  background: rgba(46, 134, 171, 0.1);
+  color: #1f2937;
+  border: 2px solid #2E86AB;
+  backdrop-filter: blur(10px);
+  font-weight: 600;
+}
+
+.btn-modern-secondary:hover {
+  background: #f9fafb;
+  border-color: #6366f1;
+  color: #6366f1;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15);
+}
+
+.btn-modern:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.file-upload {
+  position: relative;
+  margin-top: 1rem;
+}
+
+.file-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.file-upload label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.recording-indicator {
+  background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+  color: white;
+  padding: 1.5rem 2rem;
+  border-radius: 25px;
+  margin: 2rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 25px rgba(255, 68, 68, 0.3);
+}
+
+.recording-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.recording-pulse {
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+.recording-timer {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 1rem;
+  border-radius: 15px;
+}
+
+.audio-player {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid #f0f0f0;
+}
+
+.player-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.audio-element {
+  max-width: 300px;
+  height: 40px;
+}
+
+.process-section {
+  text-align: center;
+}
+
+.process-btn {
+  font-size: 1.1rem;
+  padding: 1rem 2.5rem;
+  min-width: 220px;
+}
+
+.sample-input {
+  background: linear-gradient(135deg, rgba(46, 134, 171, 0.1) 0%, rgba(40, 120, 150, 0.05) 100%);
+  border: 2px solid #2E86AB;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(46, 134, 171, 0.1);
+}
+
+.sample-input p {
+  margin: 0;
+  line-height: 1.6;
+  color: #1f2937;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Loading Animation */
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .recording-controls {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .recording-btn {
+    min-width: 180px;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+  }
+  
+  .recording-indicator {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    padding: 1rem 1.5rem;
+  }
+  
+  .recording-timer {
+    font-size: 1.2rem;
+  }
+  
+  .player-controls {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .audio-element {
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .process-btn {
+    min-width: 180px;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+  }
+  
+  .sample-input {
+    padding: 1rem;
+  }
+  
+  .sample-input p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .voice-recorder {
+    padding: 0 0.5rem;
+  }
+  
+  .recorder-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .recorder-subtitle {
+    font-size: 1rem;
+  }
+  
+  .recording-btn {
+    min-width: 160px;
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .recording-indicator {
+    padding: 0.8rem 1rem;
+    border-radius: 15px;
+  }
+  
+  .recording-status {
+    font-size: 1rem;
+  }
+  
+  .recording-timer {
+    font-size: 1.1rem;
+    padding: 0.3rem 0.8rem;
+  }
+  
+  .process-btn {
+    min-width: 160px;
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .sample-input {
+    padding: 0.8rem;
+  }
+  
+  .sample-input p {
+    font-size: 0.8rem;
+  }
+}
+
+/* Accessibility improvements */
+.recording-btn:focus,
+.process-btn:focus {
+  outline: 3px solid rgba(46, 134, 171, 0.5);
+  outline-offset: 2px;
+}
+
+/* Animation improvements */
+.recording-indicator {
+  animation: slideInUp 0.5s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Enhanced visual feedback */
+.recording-btn:hover {
+  box-shadow: 0 8px 25px rgba(46, 134, 171, 0.3);
+}
+
+.process-btn:hover {
+  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+}
+
+.recording-btn:active,
+.process-btn:active {
+  transform: translateY(1px);
+}
